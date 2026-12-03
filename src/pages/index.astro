@@ -268,6 +268,22 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
           aria-label="アプリの紹介動画。◯✕で答えると解説が出て、苦手な問題だけをくり返し、6 つのデザインから選べる様子"
         ></video>
       </div>
+      <!-- Wallet のスタンプカードとクーポン。画像はそれぞれのデモサイトのカードのイメージを写したもの（oisu/wallet-demo） -->
+      <div class="card project-link project-wallet">
+        <span class="project-text">
+          <span class="project-badge">Web Demo</span>
+          <span class="project-name"><span class="nowrap">ウォレットに入る</span><span class="nowrap">スタンプカードとクーポン</span></span>
+          <span class="project-body">アプリを入れてもらわなくても、iPhone の Apple Wallet と Android の Google ウォレットに、お店のスタンプカードやクーポンを届けられます。メールアドレスなどを登録するとその場でカードがスマホに入り、お知らせはロック画面に届きます。架空のアパレルブランド「NAMI ATELIER」のデモで、実際に受け取ってお試しいただけます。</span>
+          <span class="project-wallet-links">
+            <a class="project-more" href="https://wallet-stamp-demo.vercel.app" target="_blank" rel="noopener">スタンプカードのデモを開く <span aria-hidden="true">→</span></a>
+            <a class="project-more" href="https://wallet-coupon-demo.vercel.app" target="_blank" rel="noopener">クーポンのデモを開く <span aria-hidden="true">→</span></a>
+          </span>
+        </span>
+        <span class="project-wallet-shots">
+          <img src="/projects/wallet/stamp-card.png" alt="スタンプカードのイメージ。10 個のうち 1 個にスタンプが押され、10 個で ¥1,000 OFF と QR コードが入っている" width="562" height="640" loading="lazy" />
+          <img src="/projects/wallet/coupon.png" alt="クーポンのイメージ。初回お買い物 20% OFF、¥5,000 以上で利用可、有効期限と QR コードが入っている" width="500" height="640" loading="lazy" />
+        </span>
+      </div>
       </div>
 
       <h3 class="works-title">過去のプロジェクト（一部抜粋）</h3>
@@ -819,6 +835,43 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       width: min(240px, 100%);
     }
   }
+  /* Wallet のデモ：左に説明と 2 つのデモへのリンク、右にスタンプカードとクーポンの画像を並べる */
+  /* カード全体はリンクではないので、押せるように見せない（反応するのは 2 つのリンクだけ） */
+  .project-wallet {
+    margin-top: 20px;
+  }
+  .project-wallet:hover {
+    border-color: var(--border);
+  }
+  .project-wallet .project-more {
+    color: inherit;
+  }
+  .project-wallet .project-more:hover {
+    text-decoration-color: currentColor;
+  }
+  .project-wallet-links {
+    display: grid;
+    gap: 8px;
+  }
+  .project-wallet-shots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+  .project-wallet-shots img {
+    display: block;
+    width: auto;
+    height: 300px;
+    max-width: calc(50% - 8px);
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(20, 26, 36, 0.16));
+  }
+  @media (max-width: 760px) {
+    .project-wallet-shots img {
+      height: auto;
+    }
+  }
   /* PC では、自社プロジェクトを 2 カラムに並べる */
   @media (min-width: 900px) {
     .projects {
@@ -828,7 +881,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       align-items: stretch;
     }
     /* おいすラボ: 説明の下に動画 */
-    .projects .project-link:not(.project-app) {
+    .projects .project-link:not(.project-app):not(.project-wallet) {
       grid-template-columns: 1fr;
       align-content: start;
       gap: 24px;
@@ -840,6 +893,11 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       grid-template-rows: auto 1fr;
       align-items: start;
       gap: 24px;
+    }
+    /* Wallet のデモ: 2 カラムぶんの幅で、説明と画像を左右に並べる */
+    .projects .project-wallet {
+      grid-column: 1 / -1;
+      margin-top: 0;
     }
     .projects .project-app-video {
       justify-self: center;
