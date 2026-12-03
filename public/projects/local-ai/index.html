@@ -386,7 +386,30 @@
 </style>
 <!-- アクセスの計測（PostHog）。設定は oisu.jp（oisu-llc-web の PostHog.astro）とそろえる。oisu.jp で開いたときだけ動く -->
 <script>
-  if (location.hostname === "oisu.jp" || location.hostname === "www.oisu.jp") {
+  // 自分のアクセスは計測しない。
+  // 自分の端末では、一度 ?notrack を付けて開くと、以後そのブラウザでは計測しない（?track を付けて開くと元に戻る）
+  var oisuShouldTrack = (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has("notrack")) localStorage.setItem("oisu_notrack", "1");
+      if (q.has("track")) localStorage.removeItem("oisu_notrack");
+      if (localStorage.getItem("oisu_notrack") === "1") return false;
+    } catch (e) {}
+    return true;
+  })();
+  // AI・ヘッドレスブラウザ・自動操作のアクセスは、計測したうえで visitor_type で見分けられるようにする。
+  // bot は PostHog が自分で見分けて捨てる
+  var oisuVisitorType = (function () {
+    var ua = navigator.userAgent;
+    // AI のブラウザやクローラー（Claude アプリの内蔵ブラウザ、ClaudeBot、ChatGPT、GPTBot など）
+    if (/claude|anthropic|chatgpt|openai|gptbot|perplexity/i.test(ua)) return "ai";
+    // 画面のないブラウザ
+    if (/headless|phantom/i.test(ua)) return "headless";
+    // プログラムが操作するブラウザ（Playwright・Puppeteer・Selenium など）
+    if (navigator.webdriver || /puppeteer|playwright|selenium/i.test(ua)) return "automation";
+    return "human";
+  })();
+  if ((location.hostname === "oisu.jp" || location.hostname === "www.oisu.jp") && oisuShouldTrack) {
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagResult reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init("phc_y4DPEFZQqQaCKbC9mHsoiVj5vuDECKN7F5TLLpK2hLrK", {
       api_host: "https://us.i.posthog.com",
@@ -395,6 +418,11 @@
       disable_session_recording: true,
       // 自動で記録するのは、リンクとボタンのクリックだけ
       autocapture: { dom_event_allowlist: ["click"], element_allowlist: ["a", "button"] },
+      // すべてのイベントに、訪問者の種類を付ける
+      before_send: function (event) {
+        if (event) event.properties.visitor_type = oisuVisitorType;
+        return event;
+      },
       logs: { serviceName: "oisu-llc-web", environment: "production" },
       capture_exceptions: { capture_unhandled_errors: true, capture_unhandled_rejections: true, capture_console_errors: false },
     });
