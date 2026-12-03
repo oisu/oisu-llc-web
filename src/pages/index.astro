@@ -272,8 +272,8 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       <div class="card project-link project-wallet">
         <span class="project-text">
           <span class="project-badge">Web Demo</span>
-          <span class="project-name"><span class="nowrap">ウォレットに入る</span><span class="nowrap">スタンプカードとクーポン</span></span>
-          <span class="project-body">アプリを入れてもらわなくても、iPhone の Apple Wallet と Android の Google ウォレットに、お店のスタンプカードやクーポンを届けられます。メールアドレスなどを登録するとその場でカードがスマホに入り、お知らせはロック画面に届きます。架空のアパレルブランド「NAMI ATELIER」のデモで、実際に受け取ってお試しいただけます。</span>
+          <span class="project-name"><span class="project-wallet-line"><span class="nowrap">お店のポイントカードや</span><span class="nowrap">クーポンを、</span></span><span class="project-wallet-line"><span class="nowrap">Apple / Google</span> <span class="nowrap">ウォレットに。</span></span></span>
+          <span class="project-body">お店専用の簡単なWebページを作成することで、顧客の iPhone の Apple Wallet と Android の Google ウォレットにお店のスタンプカードやクーポン、会員カードなどを届けられます。プッシュ通知や位置情報にも対応することができます。</span>
           <span class="project-wallet-links">
             <a class="project-more" href="https://wallet-stamp-demo.vercel.app" target="_blank" rel="noopener">スタンプカードのデモを開く <span aria-hidden="true">→</span></a>
             <a class="project-more" href="https://wallet-coupon-demo.vercel.app" target="_blank" rel="noopener">クーポンのデモを開く <span aria-hidden="true">→</span></a>
@@ -848,6 +848,10 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   }
   .project-wallet .project-more:hover {
     text-decoration-color: currentColor;
+  }
+  /* 見出しは「、」の後で改行する */
+  .project-wallet-line {
+    display: block;
   }
   .project-wallet-links {
     display: grid;
