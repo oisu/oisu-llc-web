@@ -15,29 +15,32 @@ import { NAV } from '../config';
 </header>
 
 <style>
+  /* 地の色を少し透かし、スクロールした本文がうっすら見えるようにする */
   .header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--surface);
+    background: rgba(243, 246, 250, 0.88);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: var(--line);
   }
   .inner {
     display: flex;
     align-items: center;
     gap: 24px;
-    height: 72px;
+    height: 68px;
   }
-  /* 会社のロゴ。枠や影をつけず、ボタンと見分ける */
+  /* 会社のロゴ。文字だけで、ボタンと見分ける */
   .logo {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
     min-height: 44px;
     color: var(--ink);
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -0.01em;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
@@ -46,18 +49,17 @@ import { NAV } from '../config';
   .nav {
     margin-left: auto;
     display: flex;
-    gap: 24px;
-    font-weight: 700;
-    font-size: 15px;
+    gap: 28px;
+    font-size: 14px;
   }
   .nav a {
+    color: var(--ink-muted);
     text-decoration: none;
     white-space: nowrap;
+    transition: color 0.15s;
   }
   .nav a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    color: var(--ink);
   }
   .actions {
     display: flex;
@@ -65,8 +67,9 @@ import { NAV } from '../config';
     gap: 16px;
   }
   .cta {
-    min-height: 44px;
+    min-height: 40px;
     padding: 0 16px;
+    font-size: 14px;
   }
   @media (max-width: 820px) {
     .nav {
