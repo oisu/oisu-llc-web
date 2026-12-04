@@ -107,22 +107,38 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   <!-- ヒーロー -->
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">AI-Native Development</p>
-      <h1>
-        つくるのは、AI。<br />決めるのは、ヒト。
-      </h1>
-      <p class="hero-sub">
-        <span class="phrase">AIネイティブ <span class="hero-x">×</span></span> <span class="phrase">スタートアップ・新規事業</span>
-      </p>
-      <div class="hero-lead">
-        <p>Oisu LLC では、プロダクト開発のすべてを <span class="phrase"><strong>AI 前提</strong>で組み立てています。</span></p>
-        <p>
-          コーディングを AI に任せられるようになったいま、大切なのは<br class="pc" /><span class="phrase">何をどう作るかを決める</span><span class="phrase"><strong>ヒトの判断</strong>で、</span><span class="phrase">私たちはそのお手伝いをします。</span>
+      <div class="hero-text">
+        <p class="eyebrow">AI-Native Development</p>
+        <h1>
+          つくるのは、AI。<br />決めるのは、ヒト。
+        </h1>
+        <p class="hero-sub">
+          <span class="phrase">AIネイティブ <span class="hero-x">×</span></span> <span class="phrase">スタートアップ・新規事業</span>
         </p>
+        <div class="hero-lead">
+          <p>Oisu LLC では、プロダクト開発のすべてを <span class="phrase"><strong>AI 前提</strong>で組み立てています。</span></p>
+          <p>
+            コーディングを AI に任せられるようになったいま、大切なのは<br class="pc" /><span class="phrase">何をどう作るかを決める</span><span class="phrase"><strong>ヒトの判断</strong>で、</span><span class="phrase">私たちはそのお手伝いをします。</span>
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#contact">相談する →</a>
+          <a class="btn" href="#services">できることを見る</a>
+        </div>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="#contact">相談する →</a>
-        <a class="btn" href="#services">できることを見る</a>
+      <!-- AI エージェントが管理画面の部品を作り、チャットからスポットを追加する様子（おいすラボの録画） -->
+      <div class="hero-media">
+        <video
+          src="/videos/hero-ai-agent.mp4"
+          poster="/videos/hero-ai-agent-poster.jpg"
+          width="1040"
+          height="894"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-label="AI エージェント（Claude）のポインタが、管理画面の入力欄・選択肢・ボタンを 1 つずつ作っていく。続いて、AI エージェントのチャットに写真を入れて「このスポットを追加して」と頼むと、ポインタが管理画面に名前・写真・説明を入力し、スマホのプレビューにスポットのカードが追加される"
+        ></video>
       </div>
     </div>
   </section>
@@ -446,16 +462,41 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
 </script>
 
 <style>
-  /* ヒーロー。左寄せの大きな見出しに、短い説明とボタン */
+  /* ヒーロー。左に大きな見出しと短い説明とボタン、右に AI エージェントの動画 */
   .hero {
     padding: 120px 0 112px;
     border-bottom: var(--line);
   }
   .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 56px;
+  }
+  .hero-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 28px;
+  }
+  /* 動画の地は白なので、白いカードに入れて地の色となじませる */
+  .hero-media {
+    background: #fefefe;
+    border: var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .hero-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* 2 列に並べるには狭い幅では、動画を説明とボタンの下に置く */
+  @media (max-width: 960px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
   }
   .hero h1 {
     /* 1 行 9 文字の見出しが、スマホでも 1 行に収まる大きさ */
@@ -488,20 +529,24 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   }
   /* ヒーローの登場 */
   @media (prefers-reduced-motion: no-preference) {
-    .hero-inner > * {
+    .hero-text > *,
+    .hero-media {
       animation: hero-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
-    .hero-inner > :nth-child(2) {
+    .hero-text > :nth-child(2) {
       animation-delay: 0.08s;
     }
-    .hero-inner > :nth-child(3) {
+    .hero-text > :nth-child(3) {
       animation-delay: 0.18s;
     }
-    .hero-inner > :nth-child(4) {
+    .hero-text > :nth-child(4) {
       animation-delay: 0.28s;
     }
-    .hero-inner > :nth-child(5) {
+    .hero-text > :nth-child(5) {
       animation-delay: 0.38s;
+    }
+    .hero-media {
+      animation-delay: 0.3s;
     }
   }
   @keyframes hero-in {
@@ -1204,6 +1249,9 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       padding: 72px 0 80px;
     }
     .hero-inner {
+      gap: 40px;
+    }
+    .hero-text {
       gap: 22px;
     }
     .work-main {
