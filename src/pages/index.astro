@@ -116,9 +116,9 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
           <span class="phrase">AIネイティブ <span class="hero-x">×</span></span> <span class="phrase">スタートアップ・新規事業</span>
         </p>
         <div class="hero-lead">
-          <p>Oisu LLC では、プロダクト開発のすべてを <span class="phrase"><strong>AI 前提</strong>で組み立てています。</span></p>
+          <p>Oisu LLC では、プロダクト開発のすべてを <strong>AI 前提</strong>で組み立てています。</p>
           <p>
-            コーディングを AI に任せられるようになったいま、大切なのは<br class="pc" /><span class="phrase">何をどう作るかを決める</span><span class="phrase"><strong>ヒトの判断</strong>で、</span><span class="phrase">私たちはそのお手伝いをします。</span>
+            コーディングを AI に任せられるようになったいま、大切なのは何をどう作るかを決める<strong>ヒトの判断</strong>で、私たちはそのお手伝いをします。
           </p>
         </div>
         <div class="hero-actions">
@@ -149,13 +149,10 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       <div class="section-head">
         <p class="eyebrow">Concept</p>
         <h2>
-          <span class="phrase">AI に任せるために、</span><br class="pc" /><span class="phrase">AI にはできない仕事を。</span>
+          <span class="phrase">何を作るべきかを見極め、</span><br class="pc" /><span class="phrase">持続可能な仕組みをつくる。</span>
         </h2>
       </div>
       <div class="card statement">
-        <p>
-          <span class="phrase">何を作るべきかを見極め、</span><span class="phrase">持続可能な仕組みをつくる。</span>
-        </p>
         <p>
           業務フローのシステム化も、使い心地のよい UI/UX も、プロの設計とレビューがあってはじめて、プロダクトとしての形になります。その判断を支えるのは、<strong>長年の経験の蓄積</strong>です。
         </p>
@@ -182,13 +179,14 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       <div class="section-head">
         <p class="eyebrow">Build First</p>
         <h2>まず、作ってみる。</h2>
-        <p>AI で開発コストが劇的に下がったいま、自社の業務に合うものを、まず自分たちで作ってみること（Build First）が現実的な選択肢になりました。</p>
       </div>
+      <!-- 見出しの下の説明は、青いブロックの中にふつうの文として並べる -->
       <div class="build-bridge">
-        <p class="build-bridge-lead">
-          <span class="phrase">誰でも作れるいま、</span><span class="phrase">その判断に差が出る。</span>
-        </p>
-        <p>プロの目線で、長く使い続けられる仕組みづくりをお手伝いします。</p>
+        <img class="build-art" src="/images/build-first.svg" alt="" width="256" height="184" loading="lazy" />
+        <div class="build-text">
+          <p>AI で開発コストが劇的に下がったいま、自社の業務に合うものを、まず自分たちで作ってみること（<strong>Build First</strong>）が現実的な選択肢になりました。</p>
+          <p>プロの目線で、長く使い続けられる仕組みづくりをお手伝いします。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -270,9 +268,11 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         <span class="project-app-text">
           <span class="project-badge">iOS App</span>
           <span class="project-name"><span class="nowrap">行政書士 |</span> <span class="nowrap">毎日ちょっとドリル</span></span>
-          <span class="project-body">行政書士試験の受験経験から、過去問を ◯ ✕ の一問一答でくり返し解く iOS アプリを制作しました。他の資格試験、クイズ、フラッシュカードなどにも応用できる作りになっています。近日公開予定です。</span>
-          <a class="project-more" href="/projects/gyoseishoshi/promo-1080.mp4" target="_blank" rel="noopener">動画を拡大して見る <span aria-hidden="true">→</span></a>
+          <span class="project-body">行政書士試験の受験経験から、過去問を ◯ ✕ の一問一答でくり返し解く iOS アプリを制作しました。他の資格試験、クイズ、フラッシュカードなどにも応用できる作りになっています。App Store で公開中です。</span>
+          <a class="project-more" href="https://apps.apple.com/jp/app/id6837270803" target="_blank" rel="noopener">App Store で見る <span aria-hidden="true">→</span></a>
         </span>
+        <!-- 紹介動画の下に、Apple 公式の App Store バッジ -->
+        <span class="project-app-media">
         <video
           class="project-app-video"
           src="/projects/gyoseishoshi/promo.mp4"
@@ -283,6 +283,10 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
           playsinline
           aria-label="アプリの紹介動画。◯✕で答えると解説が出て、苦手な問題だけをくり返し、6 つのデザインから選べる様子"
         ></video>
+        <a class="app-store-badge" href="https://apps.apple.com/jp/app/id6837270803" target="_blank" rel="noopener">
+          <img src="/images/app-store-badge.svg" alt="App Store からダウンロード" width="120" height="40" />
+        </a>
+        </span>
       </div>
       <!-- Wallet のスタンプカードとクーポン。画像はそれぞれのデモサイトのカードのイメージを写したもの（oisu/wallet-demo） -->
       <div class="card project-link project-wallet">
@@ -390,7 +394,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       <div class="section-head">
         <p class="eyebrow">Contact</p>
         <h2>お問い合わせ</h2>
-        <p>開発のご相談・お見積もり・取材など、お気軽にご連絡ください。<span class="phrase">2 営業日以内に</span>お返事します。</p>
+        <p>開発のご相談・お見積もり・取材など、お気軽にご連絡ください。2 営業日以内にお返事します。</p>
       </div>
       <form class="card form" id="contact-form" action={CONTACT_FORM_ENDPOINT || undefined} method="post">
         <input type="hidden" name="_subject" value="【oisu.jp】お問い合わせ" />
@@ -503,7 +507,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     font-size: clamp(28px, 8vw, 60px);
     font-weight: 700;
     line-height: 1.3;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
   }
   .hero-sub {
     /* スマホでも 1 行に収める */
@@ -525,7 +529,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   }
   .hero-lead strong {
     color: var(--ink);
-    font-weight: 700;
+    font-weight: 600;
   }
   /* ヒーローの登場 */
   @media (prefers-reduced-motion: no-preference) {
@@ -578,9 +582,6 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .build .eyebrow {
     color: #9fbef0;
   }
-  .build .section-head p:not(.eyebrow) {
-    color: var(--on-dark-muted);
-  }
 
   /* Build First の締め。コンセプトの「人の判断」へ話を戻す */
   .build-bridge {
@@ -593,13 +594,37 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     background: var(--accent);
     color: var(--on-accent);
   }
-  .build-bridge-lead {
-    font-size: clamp(22px, 2.8vw, 30px);
-    font-weight: 700;
-    line-height: 1.45;
+  .build-bridge p {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.9);
   }
-  .build-bridge p:not(.build-bridge-lead) {
-    color: rgba(255, 255, 255, 0.86);
+  /* 作りかけの画面に部品をはめ込むイラスト。PC では文の右に置く */
+  .build-art {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+  .build-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (min-width: 900px) {
+    .build-bridge {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      align-items: center;
+      gap: 40px;
+    }
+    .build-art {
+      order: 2;
+    }
+  }
+  /* スマホ・タブレットでは文の上に置く */
+  @media (max-width: 899px) {
+    .build-art {
+      margin: 0 auto 8px;
+    }
   }
 
   .services {
@@ -654,20 +679,12 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 48px 48px 44px;
+    /* Build First の青いブロックと同じ組み方：見出しは外に出し、中はふつうの文だけ */
+    padding: 36px 40px;
     margin-bottom: 64px;
     border: none;
     background: var(--accent-soft);
-    font-size: clamp(16px, 1.9vw, 18px);
-    line-height: 1.95;
-  }
-  .statement p:first-child {
-    font-weight: 700;
-    font-size: clamp(22px, 3vw, 32px);
-    line-height: 1.55;
-    color: var(--ink);
-  }
-  .statement p + p {
+    font-size: 17px;
     color: var(--ink-muted);
   }
   .statement strong {
@@ -690,7 +707,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     border-top: 1px solid var(--ink);
   }
   .value-no {
-    font-weight: 700;
+    font-weight: 600;
     font-size: 15px;
     line-height: 1;
     color: var(--accent);
@@ -698,7 +715,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .value h4 {
     margin: 0 0 8px;
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.4;
   }
   .value p {
@@ -743,7 +760,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     background: var(--accent-soft);
     color: var(--accent);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .steps {
     list-style: none;
@@ -761,19 +778,23 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   }
   .step-no {
     flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
     font-size: 32px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--accent);
   }
   .step h4 {
     margin: 0 0 4px;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .step p {
     color: var(--ink-muted);
-    font-size: 15px;
+    font-size: 14px;
+    /* 4 列に並ぶ細い枠なので、字間は詰めずにそのまま */
+    letter-spacing: 0;
   }
 
   #works {
@@ -819,7 +840,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   }
   .project-name {
     font-size: 28px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.35;
   }
   .project-body {
@@ -843,17 +864,26 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .project-app:hover {
     border-color: var(--border);
   }
-  .project-app .project-more {
-    color: inherit;
-  }
-  .project-app .project-more:hover {
-    text-decoration-color: currentColor;
-  }
   .project-app {
     margin-top: 20px;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 28px;
+  }
+  /* Apple 公式の App Store バッジ（developer.apple.com の配布物をそのまま使う。色や形は変えない） */
+  .project-app-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .app-store-badge {
+    display: inline-block;
+    line-height: 0;
+  }
+  .app-store-badge img {
+    width: auto;
+    height: 44px;
   }
   .project-app-text {
     display: grid;
@@ -948,12 +978,13 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       grid-column: 1 / -1;
       margin-top: 0;
     }
-    .projects .project-app-video {
+    .projects .project-app-media {
       justify-self: center;
       align-self: end;
+    }
+    .projects .project-app-video {
       width: auto;
-      height: 100%;
-      max-height: 350px;
+      height: 330px;
     }
   }
   .works-title {
@@ -1049,7 +1080,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   }
   .logo-text {
     opacity: 0.6;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 15px;
     line-height: 1.2;
     text-align: center;
@@ -1070,7 +1101,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .work h4 {
     margin: 0 0 4px;
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.35;
   }
   .work h4 a {
@@ -1142,7 +1173,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     align-items: baseline;
     gap: 4px 12px;
     font-size: 28px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.4;
   }
   .profile-name span {
