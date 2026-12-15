@@ -288,7 +288,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         </a>
         </span>
       </div>
-      <!-- simi。動画は simi-promo の raw/07-scroll-01-home.mp4（本番 simi.jp のホームをスクロール、1170×2532）を幅 540 に縮めたもの -->
+      <!-- simi。画像は本番 simi.jp のホームを PC（1440×750、2 倍で撮影）で写したもの -->
       <div class="card project-link project-simi">
         <span class="project-text">
           <span class="project-badge">Web Service</span>
@@ -296,19 +296,16 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
           <span class="project-body">国立国会図書館デジタルコレクションの本を、ユーザー同士で紹介し合う Web サービスです。読んだ本にふせんを貼って本だなに並べ、テーマごとのリストでみんなと分け合えます。約 229 万件の書誌から探せて、保護期間が満了した本はそのまま国立国会図書館で読めます。</span>
           <a class="project-more" href="https://simi.jp" target="_blank" rel="noopener">simi を開く <span aria-hidden="true">→</span></a>
         </span>
-        <span class="project-simi-media">
-          <video
-            class="project-simi-video"
-            src="/projects/simi/home-scroll.mp4"
-            poster="/projects/simi/home-scroll-poster.jpg"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-label="simi のホーム画面をスマホで上から下までスクロールする様子。夏目漱石やファミコンなどの特集のリストが並ぶ"
-          ></video>
-        </span>
+        <a class="project-simi-media" href="https://simi.jp" target="_blank" rel="noopener">
+          <img
+            class="project-simi-shot"
+            src="/projects/simi/home-pc.jpg"
+            alt="simi のホーム画面（PC）。検索欄と「はじめてガイド」の下に、夏目漱石・ファミコン・平成の特集のリストが並ぶ"
+            width="1440"
+            height="750"
+            loading="lazy"
+          />
+        </a>
       </div>
       <!-- Wallet のスタンプカードとクーポン。画像はそれぞれのデモサイトのカードのイメージを写したもの（oisu/wallet-demo） -->
       <div class="card project-link project-wallet">
@@ -973,10 +970,10 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       height: auto;
     }
   }
-  /* simi：左に説明とリンク、右にスマホの縦長の動画。カード全体はリンクではないので押せるように見せない */
+  /* simi：左に説明とリンク、右に PC 画面のスクショ。カード全体はリンクではないので押せるように見せない */
   .project-simi {
     margin-top: 20px;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 1.4fr;
   }
   .project-simi:hover {
     border-color: var(--border);
@@ -987,9 +984,6 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .project-simi .project-more:hover {
     text-decoration-color: currentColor;
   }
-  .project-simi .project-text {
-    max-width: 560px;
-  }
   .project-simi-sub {
     display: block;
     margin-top: 4px;
@@ -998,25 +992,20 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     color: var(--ink-muted);
   }
   .project-simi-media {
-    display: flex;
-    justify-content: center;
-  }
-  .project-simi-video {
     display: block;
-    width: auto;
-    height: 380px;
-    aspect-ratio: 540 / 1168;
+    line-height: 0;
+  }
+  .project-simi-shot {
+    display: block;
+    width: 100%;
+    height: auto;
     border: var(--line);
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     background: #fff;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .project-simi {
       grid-template-columns: 1fr;
-    }
-    .project-simi-video {
-      height: auto;
-      width: min(240px, 100%);
     }
   }
   /* PC では、自社プロジェクトを 2 カラムに並べる */
