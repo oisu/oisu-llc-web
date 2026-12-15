@@ -288,6 +288,25 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         </a>
         </span>
       </div>
+      <!-- simi。画像は本番 simi.jp のホームを PC（1440×750、2 倍で撮影）で写したもの -->
+      <div class="card project-link project-simi">
+        <span class="project-text">
+          <span class="project-badge">Web Service</span>
+          <span class="project-name">simi <span class="project-simi-sub">みんなでつくる、みんなの本だな</span></span>
+          <span class="project-body">国立国会図書館デジタルコレクションの本を、ユーザー同士で紹介し合う Web サービスです。読んだ本にふせんを貼って本だなに並べ、テーマごとのリストでみんなと分け合えます。約 229 万件の書誌から探せて、保護期間が満了した本はそのまま国立国会図書館で読めます。</span>
+          <a class="project-more" href="https://simi.jp" target="_blank" rel="noopener">simi を開く <span aria-hidden="true">→</span></a>
+        </span>
+        <a class="project-simi-media" href="https://simi.jp" target="_blank" rel="noopener">
+          <img
+            class="project-simi-shot"
+            src="/projects/simi/home-pc.jpg"
+            alt="simi のホーム画面（PC）。検索欄と「はじめてガイド」の下に、夏目漱石・ファミコン・平成の特集のリストが並ぶ"
+            width="1440"
+            height="750"
+            loading="lazy"
+          />
+        </a>
+      </div>
       <!-- Wallet のスタンプカードとクーポン。画像はそれぞれのデモサイトのカードのイメージを写したもの（oisu/wallet-demo） -->
       <div class="card project-link project-wallet">
         <span class="project-text">
@@ -951,6 +970,44 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       height: auto;
     }
   }
+  /* simi：左に説明とリンク、右に PC 画面のスクショ。カード全体はリンクではないので押せるように見せない */
+  .project-simi {
+    margin-top: 20px;
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .project-simi:hover {
+    border-color: var(--border);
+  }
+  .project-simi .project-more {
+    color: inherit;
+  }
+  .project-simi .project-more:hover {
+    text-decoration-color: currentColor;
+  }
+  .project-simi-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+  .project-simi-media {
+    display: block;
+    line-height: 0;
+  }
+  .project-simi-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+  @media (max-width: 760px) {
+    .project-simi {
+      grid-template-columns: 1fr;
+    }
+  }
   /* PC では、自社プロジェクトを 2 カラムに並べる */
   @media (min-width: 900px) {
     .projects {
@@ -960,7 +1017,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       align-items: stretch;
     }
     /* おいすラボ: 説明の下に動画 */
-    .projects .project-link:not(.project-app):not(.project-wallet) {
+    .projects .project-link:not(.project-app):not(.project-wallet):not(.project-simi) {
       grid-template-columns: 1fr;
       align-content: start;
       gap: 24px;
@@ -974,7 +1031,8 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       gap: 24px;
     }
     /* Wallet のデモ: 2 カラムぶんの幅で、説明と画像を左右に並べる */
-    .projects .project-wallet {
+    .projects .project-wallet,
+    .projects .project-simi {
       grid-column: 1 / -1;
       margin-top: 0;
     }
