@@ -290,7 +290,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       <div class="card project-link project-simi">
         <span class="project-text">
           <span class="project-badge">Web Service</span>
-          <span class="project-name">simi <span class="project-simi-sub">みんなでつくる、みんなの本だな</span></span>
+          <span class="project-name project-simi-name"><img class="project-simi-face" src="/projects/simi/face.svg" alt="" width="40" height="40" />simi</span>
           <span class="project-body">国立国会図書館デジタルコレクションの本を、ユーザー同士で紹介し合う Web サービスです。読んだ本にふせんを貼って本だなに並べ、テーマごとのリストでみんなと分け合えます。約 229 万件の書誌から探せて、保護期間が満了した本はそのまま国立国会図書館で読めます。</span>
           <a class="project-more" href="https://simi.jp" target="_blank" rel="noopener">simi を開く <span aria-hidden="true">→</span></a>
         </span>
@@ -976,12 +976,16 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .project-simi .project-more:hover {
     text-decoration-color: currentColor;
   }
-  .project-simi-sub {
+  /* 名前の左に、simi のイモムシの顔（simi.jp のヘッダーのロゴと同じ SVG） */
+  .project-simi-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .project-simi-face {
     display: block;
-    margin-top: 4px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--ink-muted);
+    width: 40px;
+    height: 40px;
   }
   .project-simi-media {
     display: block;
