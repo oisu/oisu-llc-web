@@ -249,7 +249,43 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         </ol>
       </div>
 
-      <h3 class="works-title" id="works">自社プロジェクト</h3>
+      <h3 class="works-title" id="works">プロジェクト例</h3>
+      <ul class="works">
+        {
+          works.map((w) => (
+            <li class="card work">
+              <div class:list={['work-shot', { 'work-shot-emoji': !w.shot, 'work-shot-white': w.shotWhite }]}>
+                {w.shot ? <img src={w.shot} alt={`${w.name}の画面`} loading="lazy" /> : <span aria-hidden="true">{w.emoji}</span>}
+              </div>
+              <div class="work-main">
+                <div class="work-head">
+                  {w.icon && <img class="work-icon" src={w.icon} alt="" width="48" height="48" loading="lazy" />}
+                  <div>
+                    <h4>
+                      {w.url ? (
+                        <a href={w.url} target="_blank" rel="noopener noreferrer">
+                          {w.name}
+                        </a>
+                      ) : (
+                        w.name
+                      )}
+                    </h4>
+                    <p class="work-company">{w.company}</p>
+                  </div>
+                </div>
+                <p>{w.body}</p>
+                <div class="tags">
+                  {w.tags.map((t) => (
+                    <span class="tag">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="works-title">自社プロジェクト</h3>
       <div class="projects">
       <a class="card project-link" href="/projects/local-ai/">
         <span class="project-text">
@@ -322,42 +358,6 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         </span>
       </div>
       </div>
-
-      <h3 class="works-title">過去のプロジェクト（一部抜粋）</h3>
-      <ul class="works">
-        {
-          works.map((w) => (
-            <li class="card work">
-              <div class:list={['work-shot', { 'work-shot-emoji': !w.shot, 'work-shot-white': w.shotWhite }]}>
-                {w.shot ? <img src={w.shot} alt={`${w.name}の画面`} loading="lazy" /> : <span aria-hidden="true">{w.emoji}</span>}
-              </div>
-              <div class="work-main">
-                <div class="work-head">
-                  {w.icon && <img class="work-icon" src={w.icon} alt="" width="48" height="48" loading="lazy" />}
-                  <div>
-                    <h4>
-                      {w.url ? (
-                        <a href={w.url} target="_blank" rel="noopener noreferrer">
-                          {w.name}
-                        </a>
-                      ) : (
-                        w.name
-                      )}
-                    </h4>
-                    <p class="work-company">{w.company}</p>
-                  </div>
-                </div>
-                <p>{w.body}</p>
-                <div class="tags">
-                  {w.tags.map((t) => (
-                    <span class="tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
 
       <h3 class="works-title">メンバーの出身企業</h3>
       <ul class="logos">
