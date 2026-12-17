@@ -109,8 +109,8 @@
   .dots i:first-child { background: rgba(0,0,0,.6); }
 
   /* 端末・ブラウザの枠 */
-  .phone { position: relative; width: 250px; aspect-ratio: 660 / 1434; border-radius: 42px; padding: 8px; background: #111; box-shadow: 0 30px 60px rgba(0,0,0,.2); }
-  .phone > video, .phone > img { width: 100%; height: 100%; object-fit: cover; border-radius: 35px; background: #fff; }
+  .phone { position: relative; width: 250px; border-radius: 42px; padding: 8px; background: #111; box-shadow: 0 30px 60px rgba(0,0,0,.2); }
+  .phone > video, .phone > img { width: 100%; height: auto; aspect-ratio: 660 / 1434; object-fit: cover; border-radius: 35px; background: #fff; }
   .phone::after { content: ""; position: absolute; top: 2.3%; left: 50%; transform: translateX(-50%); width: 26%; height: 3.3%; border-radius: 99px; background: #000; }
   .browser { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(0,0,0,.12); }
   .browser .bar { display: flex; gap: 6px; align-items: center; height: 30px; padding: 0 12px; background: #F6F6F5; border-bottom: 1px solid var(--line); }
