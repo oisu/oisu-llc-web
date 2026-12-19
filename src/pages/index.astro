@@ -156,10 +156,8 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         {
           strengths.map((v) => (
             <li class="value">
-              <div>
-                <h4>{v.title}</h4>
-                <p>{v.body}</p>
-              </div>
+              <h4>{v.title}</h4>
+              <p>{v.body}</p>
             </li>
           ))
         }
@@ -710,22 +708,22 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
   .value {
     display: flex;
     flex-direction: column;
-    padding: 28px 28px 24px;
+    gap: 12px;
+    padding: 32px 28px;
     border: 1.5px solid var(--accent);
     border-radius: var(--radius-sm);
     background: #fff;
   }
   .value h4 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0;
+    font-size: 23px;
     font-weight: 600;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   .value p {
     margin: 0;
     color: var(--ink-muted);
     font-size: 15px;
-    line-height: 1.85;
   }
 
   /* 上に相談の例、下に進め方を横並びで置く */
@@ -1337,6 +1335,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       padding: 20px 22px 24px;
     }
     .service,
+    .value,
     .requests {
       padding: 24px;
     }
