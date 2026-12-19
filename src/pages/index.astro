@@ -5,17 +5,14 @@ import { COMPANY, CONTACT_FORM_ENDPOINT } from '../config';
 /** 強み（コンセプト）。AI ネイティブ × 経験 × ドメイン知識 */
 const strengths = [
   {
-    no: '01',
     title: 'AIネイティブな開発',
     body: 'ハーネスエンジニアリングの技術により、驚くほど少人数で、速く、質の高いものを届けます。',
   },
   {
-    no: '02',
     title: '多様なプロダクト開発実績',
     body: 'SIer・メガベンチャー・大手事業会社、そしてスタートアップの 0→1 まで、さまざまな開発実績があるからこそ、AI を正しい方向へ導けます。',
   },
   {
-    no: '03',
     title: '幅広いドメイン知識',
     body: '金融・EC・ゲーム・メディア・医療・フィットネスなど、さまざまな領域における知見があり、経営的な視点も、プロダクトの判断に活かします。',
   },
@@ -159,7 +156,6 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
         {
           strengths.map((v) => (
             <li class="value">
-              <span class="value-no">{v.no}</span>
               <div>
                 <h4>{v.title}</h4>
                 <p>{v.body}</p>
@@ -710,18 +706,18 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     grid-template-columns: repeat(3, 1fr);
     gap: 40px;
   }
+  /* 青い枠で囲み、中に薄い青の斜線を敷く */
   .value {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-top: 24px;
-    border-top: 1px solid var(--ink);
-  }
-  .value-no {
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 1;
-    color: var(--accent);
+    padding: 28px 28px 24px;
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(45, 95, 166, 0.07) 0 1px,
+      transparent 1px 10px
+    );
   }
   .value h4 {
     margin: 0 0 8px;
