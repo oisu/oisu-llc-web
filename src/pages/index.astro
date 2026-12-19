@@ -155,7 +155,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
       <ol class="values-list">
         {
           strengths.map((v) => (
-            <li class="value">
+            <li class="card value">
               <h4>{v.title}</h4>
               <p>{v.body}</p>
             </li>
@@ -704,15 +704,12 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
-  /* 青い枠で囲み、中は白背景 */
+  /* 「できること」と同じカード（.card）を使い、中の組み方もそろえる */
   .value {
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding: 32px 28px;
-    border: 1.5px solid var(--accent);
-    border-radius: var(--radius);
-    background: #fff;
   }
   .value h4 {
     margin: 0;
