@@ -82,7 +82,7 @@ const works: Work[] = [
 const clients: { name: string; logo?: string }[] = [
   { name: 'Fast Retailing', logo: '/images/logos/fastretailing.svg' },
   { name: 'DeNA', logo: '/images/logos/dena.svg' },
-  { name: 'KADOKAWA', logo: '/images/logos/kadokawa.png' },
+  { name: 'KADOKAWAグループ' },
   { name: 'Simplex', logo: '/images/logos/simplex.png' },
 ];
 
@@ -1127,8 +1127,12 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     font-size: 15px;
     line-height: 1.2;
     text-align: center;
+    white-space: nowrap;
   }
   @media (max-width: 640px) {
+    .logo-text {
+      font-size: 13px;
+    }
     .works {
       grid-template-columns: 1fr;
     }
