@@ -82,7 +82,7 @@ const works: Work[] = [
 const clients: { name: string; logo?: string }[] = [
   { name: 'Fast Retailing', logo: '/images/logos/fastretailing.svg' },
   { name: 'DeNA', logo: '/images/logos/dena.svg' },
-  { name: 'KADOKAWA', logo: '/images/logos/kadokawa.png' },
+  { name: 'KADOKAWAグループ' },
   { name: 'Simplex', logo: '/images/logos/simplex.png' },
 ];
 
@@ -392,7 +392,7 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
             <p class="profile-name">三浦 宏晃<span>Hiroaki Miura</span></p>
             <p class="profile-role">代表 / プロダクトマネージャー / ソフトウェアエンジニア / 応用情報技術者</p>
           </div>
-          <p>早稲田大学卒業後、DeNA、KADOKAWA、ファーストリテイリングなどで、ゲーム・メディア・EC のプロダクト開発を経験。2018年に独立し、スタートアップの 0→1 開発に多く携わってきました。</p>
+          <p>早稲田大学卒業後、DeNA、KADOKAWAグループ、ファーストリテイリングなどで、ゲーム・メディア・EC のプロダクト開発を経験。2018年に独立し、スタートアップの 0→1 開発に多く携わってきました。</p>
           <p>2021年に Oisu LLC を設立し、2023年には CTO としてスタートアップを共同創業。現在は PdM として、AI を前提とした開発とプロダクトの意思決定を支援しています。</p>
         </div>
       </div>
@@ -1127,8 +1127,12 @@ const formReady = CONTACT_FORM_ENDPOINT !== '';
     font-size: 15px;
     line-height: 1.2;
     text-align: center;
+    white-space: nowrap;
   }
   @media (max-width: 640px) {
+    .logo-text {
+      font-size: 13px;
+    }
     .works {
       grid-template-columns: 1fr;
     }
